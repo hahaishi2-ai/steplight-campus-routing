@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9efd9">
+<title>StepLight | Campus route lab</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="route.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#planner">Skip to the route planner</a>
+<header class="hero wrap">
+  <div class="mast"><span class="badge" aria-hidden="true">↗</span><span>FIELD NOTES <b>/ 01</b></span><span class="edition">WAYFINDING STUDY</span></div>
+  <div class="hero-inner">
+    <div><p class="eyebrow">A CAMPUS ROUTE LAB</p><h1>StepLight<span>.</span></h1><p class="zh" lang="zh">校园路线三选</p></div>
+    <p class="intro">The quickest walk, a route without stairs, and a route that stays under cover can be three different answers. Pick a priority and see what changes.</p>
+  </div>
+</header>
+<main class="wrap" id="planner">
+  <p class="notice"><strong>Fictional campus.</strong> These routes are a design demonstration, not real directions or an accessibility certification. Times are estimates from the toy map.</p>
+  <section class="planner" aria-labelledby="lab-title">
+    <div class="block controls">
+      <p class="step">01 / SET THE TRIP</p><h2 id="lab-title">Where to?</h2>
+      <div class="inputs">
+        <div><label for="start">From</label><select id="start"></select></div>
+        <button id="swap" class="icon" type="button" aria-label="Swap start and destination">⇆</button>
+        <div><label for="end">To</label><select id="end"></select></div>
+      </div>
+      <p class="hint" id="picker-hint">Change either endpoint here. On the map, tap or activate a landmark to set the destination.</p>
+      <fieldset class="closures">
+        <legend>Simulate closures</legend>
+        <label><input type="checkbox" value="north_ramp"> North Ramp</label>
+        <label><input type="checkbox" value="arcade_walk"> Arcade Walk</label>
+        <label><input type="checkbox" value="front_steps"> Front steps</label>
+        <button id="clear" class="minor" type="button">Clear closures</button>
+      </fieldset>
+      <p id="state-hint" class="hint" aria-live="polite"></p>
+    </div>
+    <div class="block map">
+      <div class="map-heading"><div><p class="step">02 / READ THE MAP</p><h2>Juniper Campus</h2></div><span class="north" aria-hidden="true">↑ N</span></div>
+      <ul class="legend" aria-label="Map legend"><li><i></i> Walkway</li><li><i class="lined"></i> Covered</li><li><i class="dotted"></i> Stairs</li><li><i class="alert"></i> Closed</li><li><i class="live"></i> Selected route</li></ul>
+      <div class="map-viewport">
+        <svg id="map-svg" viewBox="0 0 680 431" role="group" aria-labelledby="map-title map-desc">
+          <title id="map-title">Interactive fictional campus map</title>
+          <desc id="map-desc">Activate a landmark to choose it as the destination. Equivalent controls and a complete text itinerary are provided below and above this map.</desc>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="block result-block" aria-labelledby="results">
+    <p class="step">03 / COMPARE THE ROUTES</p><h2 id="results">Three ways to arrive</h2>
+    <div id="cards" class="cards" role="group" aria-label="Select a comparison route"></div>
+    <div class="route-text" aria-labelledby="route-title">
+      <p class="step">SELECTED / TEXT ROUTE</p><h3 id="route-title"></h3>
+      <p id="reason" class="reason" role="status"></p>
+      <ol id="directions"></ol>
+      <p id="route-detail" class="hint"></p>
+    </div>
+  </section>
+
+  <aside class="bottom"><strong>How the estimates work</strong><p>Each edge stores a distance, whether stairs are present, and whether it is covered. Flat paths are modeled at 1.25 m/s and stair edges at 1 m/s. Closures block the corresponding path in both directions. A path marked without stairs is not necessarily flat, wheelchair-accessible, or accessible for everyone. Coverage is a simple yes/no model; it ignores sideways rain and changing weather.</p></aside>
+</main>
+<footer class="wrap foot"><span>STEPLIGHT / FICTIONAL ROUTING LAB</span><a href="#planner">Return to planner ↑</a></footer>
+</body>
+</html>
